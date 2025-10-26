@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Duelo Z - Teste</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#0b0f14;color:#e6eef8;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px;min-height:100vh}
+    .panel{background:#0f1720;padding:20px;border-radius:8px;width:100%;max-width:520px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    button{padding:12px 18px;margin:8px;border-radius:6px;border:0;background:#1f6feb;color:white;font-weight:600;cursor:pointer}
+    .bigbtn{padding:30px 40px;font-size:22px;background:#1ff; color:#000;border-radius:10px}
+    #signal {width: 220px;height:220px;border-radius:110px;background:#222;margin:12px auto;display:flex;align-items:center;justify-content:center;font-size:22px;transition:all .18s}
+    .log{height:160px;overflow:auto;background:#05101a;padding:8px;border-radius:6px;margin-top:10px}
+    input, select{padding:6px;border-radius:6px;border:1px solid #223344;background:#081016;color:#eaf6ff}
+  </style>
+</head>
+<body>
+  <h2>Duelo Z — Teste de Reflexo</h2>
+  <div class="panel">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <label>Nome: <input id="name" value="Jogador" /></label>
+      <label>Lado:
+        <select id="side"><option value="auto">Auto</option><option value="blue">Blue</option><option value="red">Red</option></select>
+      </label>
+      <label>Servidor: <input id="serverUrl" value="ws://localhost:8080" style="width:200px" /></label>
+    </div>
+
+    <div style="margin-top:8px">
+      <button id="connect">Conectar</button>
+      <button id="find">Partida rápida</button>
+      <button id="create">Criar sala privada</button>
+      <button id="join">Entrar em sala privada</button>
+    </div>
+
+    <div id="matchInfo" style="margin-top:12px"></div>
+
+    <div id="signal">Aguardando...</div>
+    <div style="text-align:center;margin-top:12px">
+      <button id="reactBtn" class="bigbtn">REAÇÃO</button>
+    </div>
+
+    <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+      <button id="measure">Medir RTT</button>
+      <span id="rtt">RTT: - ms</span>
+    </div>
+
+    <div class="log" id="log"></div>
+  </div>
+
+<script src="client.js"></script>
+</body>
+</html>
